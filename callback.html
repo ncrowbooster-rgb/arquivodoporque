@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Retorno da autorização — Arquivo do Porquê</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#14161b,#ede6d6);--mut:light-dark(#5b5f68,#a7a9ae);--acc:#e0a12e;--rule:light-dark(#e3e3e3,#2a2d34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1,h2{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.1}
+h2{font-size:30px;margin:56px 0 8px;padding-top:24px;border-top:2px solid var(--ink)}
+h3{font-size:17px;margin:28px 0 6px}
+p,li{max-width:68ch}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.mut{color:var(--mut);font-size:14px}
+html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;gap:18px;align-items:center}
+header svg{width:72px;height:auto;flex:none}
+h1{font-size:clamp(30px,6vw,44px);margin:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+nav a{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none;font-weight:600;min-height:44px}
+</style>
+<header>
+  <svg viewBox="0 0 300 242" aria-hidden="true"><path d="M0 16a16 16 0 0 1 16-16h96c16 0 20 7 31 32h141a16 16 0 0 1 16 16v178a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16Z" fill="#f2b33d"/><path d="M0 68h300v158a16 16 0 0 1-16 16H16A16 16 0 0 1 0 226Z" fill="#e0a12e"/><text x="150" y="205" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="150" fill="#14161b">?</text></svg>
+  <div>
+    <h1>Publicador Arquivo do Porquê</h1>
+    <p class="mut" style="margin:6px 0 0">Retorno da autorização · Atualizado em 20 de dezembro de 2026</p>
+  </div>
+</header>
+
+<style>
+.box{margin-top:32px;padding:20px;border:2px solid var(--ink);border-radius:12px}
+#url{width:100%;font:15px/1.4 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--rule);border-radius:8px;background:transparent;color:inherit;resize:vertical}
+button{margin-top:12px;font:600 16px Inter,sans-serif;padding:12px 20px;min-height:44px;border:0;border-radius:8px;background:var(--acc);color:#14161b;cursor:pointer}
+</style>
+<div class="box">
+  <h2 style="border:0;margin:0 0 8px;padding:0;font-size:26px" id="tit">Autorização recebida</h2>
+  <p id="msg">Copie o endereço abaixo e cole no Prompt de Comando, onde o publicador pergunta <strong>Endereço:</strong>. Faça isso logo: o código vale poucos minutos.</p>
+  <textarea id="url" rows="4" readonly></textarea>
+  <button id="copiar" type="button">Copiar endereço</button>
+  <p id="ok" class="mut"></p>
+</div>
+<script>
+{
+  const u=document.getElementById('url'),q=new URLSearchParams(location.search);
+  u.value=location.href;
+  if(!q.get('code')){
+    document.getElementById('tit').textContent=q.get('error')?'Autorização recusada':'Nenhum código nesta página';
+    document.getElementById('msg').textContent=q.get('error_description')||'Esta página só mostra algo quando o TikTok volta para cá depois da autorização.';
+  }
+  document.getElementById('copiar').addEventListener('click',async()=>{
+    u.select();
+    try{await navigator.clipboard.writeText(u.value);document.getElementById('ok').textContent='Copiado! Agora cole no Prompt de Comando (botão direito ou Ctrl+V) e aperte Enter.'}
+    catch(e){document.execCommand('copy');document.getElementById('ok').textContent='Copiado. Cole no Prompt de Comando e aperte Enter.'}
+  });
+}
+</script>
+<p class="mut" style="margin-top:48px">Arquivo do Porquê · Publicador de uso pessoal</p>
+</main>
+</body>
+</html>
